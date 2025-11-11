@@ -1,0 +1,21 @@
+local Players = game:GetService("Players")
+ local RunService = game:GetService("RunService")
+ local UIS = game:GetService("UserInputService")
+ local character = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
+ local humanoid = character:WaitForChild("Humanoid")
+ local autorun_on = false
+ local autoRunning
+ UIS.InputBegan:Connect(function(input)
+ 	if (input.UserInputType == Enum.UserInputType.Keyboard) then
+ 		if (input.KeyCode == Enum.KeyCode.T) then
+ 			autorun_on = not autorun_on
+ 			if (autorun_on) then
+ 				autoRunning = RunService.RenderStepped:Connect(function(dt)
+ 					humanoid:Move(Vector3.new(0, 0, -1), true)
+ 				end)
+ 			else
+ 				autoRunning:Disconnect()
+ 			end
+ 		end
+ 	end
+ end)
